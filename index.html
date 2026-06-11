@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OptiVino — Confronta i prezzi del vino online</title>
+<meta name="description" content="OptiVino confronta i prezzi di migliaia di etichette tra le migliori enoteche online italiane ed europee. In arrivo nel 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,640&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vinaccia:#190E13;
+    --vinaccia-2:#241318;
+    --carta:#F6EFE3;
+    --granato:#A4243B;
+    --inchiostro:#241318;
+    --velo:rgba(246,239,227,.55);
+    --riga:rgba(246,239,227,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--vinaccia);
+    color:var(--carta);
+    font-family:"Instrument Sans",system-ui,sans-serif;
+    font-size:17px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  header{padding:28px 0;border-bottom:1px solid var(--riga)}
+  .marchio{display:flex;align-items:baseline;gap:14px;justify-content:space-between;flex-wrap:wrap}
+  .logo{font-family:"Fraunces",serif;font-weight:640;font-size:1.45rem;letter-spacing:.01em}
+  .logo span{color:var(--granato)}
+  .stato{font-family:"Spline Sans Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--velo);border:1px solid var(--riga);border-radius:999px;padding:6px 14px}
+
+  .hero{padding:88px 0 56px}
+  .occhiello{font-family:"Spline Sans Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--granato);margin-bottom:22px}
+  h1{
+    font-family:"Fraunces",serif;font-weight:640;
+    font-size:clamp(2.3rem,6vw,4rem);line-height:1.06;letter-spacing:-.01em;
+    max-width:16ch;
+  }
+  h1 em{font-style:italic;color:var(--granato)}
+  .sotto{margin-top:26px;max-width:54ch;color:var(--velo);font-size:1.06rem}
+
+  /* confronto prezzi singola bottiglia */
+  .demo{padding:24px 0 72px}
+  .demo-titolo{font-family:"Spline Sans Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--velo);margin-bottom:18px}
+  .card{
+    background:var(--carta);color:var(--inchiostro);
+    border-radius:10px;padding:26px 26px 20px;
+  }
+  .card h3{font-family:"Fraunces",serif;font-weight:640;font-size:1.25rem;margin-bottom:4px}
+  .card .dett{font-family:"Spline Sans Mono",monospace;font-size:.82rem;color:#6b5560;margin-bottom:18px}
+  .prezzo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px dashed #c9b9a0;font-family:"Spline Sans Mono",monospace;font-size:.95rem}
+  .prezzo .negozio{font-family:"Instrument Sans",sans-serif;font-weight:500;color:#4d3a41}
+  .prezzo.best{color:var(--granato);font-weight:500}
+  .prezzo.best .negozio{color:var(--granato);font-weight:600}
+  .tag-best{font-family:"Instrument Sans",sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--granato);color:var(--carta);border-radius:999px;padding:3px 10px;margin-left:8px}
+  .demo-nota{margin-top:16px;font-size:.85rem;color:var(--velo)}
+
+  .come{padding:0 0 72px;border-top:1px solid var(--riga)}
+  .come h2{font-family:"Fraunces",serif;font-weight:640;font-size:1.7rem;margin:56px 0 28px}
+  .passi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .passo .num{font-family:"Spline Sans Mono",monospace;color:var(--granato);font-size:.85rem;letter-spacing:.14em;margin-bottom:8px;display:block}
+  .passo p{color:var(--velo);font-size:.96rem}
+  .passo strong{color:var(--carta);font-weight:600}
+
+  .note{padding:0 0 64px;border-top:1px solid var(--riga)}
+  .note p{margin-top:40px;max-width:62ch;color:var(--velo);font-size:.94rem}
+  .note p + p{margin-top:14px}
+  .contatto{margin-top:26px;font-family:"Spline Sans Mono",monospace;font-size:.92rem}
+  .contatto a{color:var(--carta);text-decoration-color:var(--granato);text-underline-offset:4px}
+  .contatto a:focus-visible{outline:2px solid var(--granato);outline-offset:3px;border-radius:2px}
+
+  footer{border-top:1px solid var(--riga);padding:26px 0 40px}
+  footer small{color:var(--velo);font-size:.82rem}
+  .diciotto{
+    font-family:"Spline Sans Mono",monospace;font-weight:500;font-size:.8rem;
+    border:1.5px solid var(--granato);color:var(--granato);
+    border-radius:999px;padding:4px 12px;letter-spacing:.06em;white-space:nowrap;
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .hero,.demo,.come,.note{animation:sali .7s ease both}
+    .demo{animation-delay:.12s}.come{animation-delay:.2s}.note{animation-delay:.26s}
+    @keyframes sali{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+  @media (max-width:720px){
+    .passi{grid-template-columns:1fr}
+    .hero{padding-top:60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap marchio">
+    <div class="logo">Opti<span>Vino</span></div>
+    <div class="stato">In costruzione · lancio 2026</div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="occhiello">Comparatore di prezzi del vino</p>
+    <h1>La stessa bottiglia. <em>Il prezzo giusto.</em></h1>
+    <p class="sotto">OptiVino confronterà i prezzi di migliaia di etichette tra le
+    migliori enoteche online che spediscono in Italia. Vini italiani e francesi,
+    Champagne compreso, con prezzi aggiornati ogni giorno.</p>
+  </section>
+
+  <section class="demo wrap" aria-label="Esempio di confronto prezzi">
+    <p class="demo-titolo">Un esempio di come funzionerà</p>
+    <div class="card">
+      <h3>Barolo DOCG 2019 · 75 cl</h3>
+      <p class="dett">confronto tra le enoteche partner</p>
+      <div class="prezzo best"><span class="negozio">Enoteca C <span class="tag-best">miglior prezzo</span></span><span>33,90 €</span></div>
+      <div class="prezzo"><span class="negozio">Enoteca B</span><span>34,50 €</span></div>
+      <div class="prezzo"><span class="negozio">Enoteca A</span><span>35,90 €</span></div>
+    </div>
+    <p class="demo-nota">Esempio illustrativo: prezzi e nomi non si riferiscono a negozi reali. Il servizio è in costruzione.</p>
+  </section>
+
+  <section class="come wrap">
+    <h2>Come funzionerà</h2>
+    <div class="passi">
+      <div class="passo">
+        <span class="num">01</span>
+        <p><strong>Cerca la bottiglia.</strong> Produttore, denominazione, annata: trovi l'etichetta che vuoi tra migliaia di vini.</p>
+      </div>
+      <div class="passo">
+        <span class="num">02</span>
+        <p><strong>Confronta i prezzi.</strong> Vedi quanto costa la stessa bottiglia nelle enoteche online partner, con prezzi aggiornati ogni giorno.</p>
+      </div>
+      <div class="passo">
+        <span class="num">03</span>
+        <p><strong>Compra dove conviene.</strong> Ti portiamo direttamente sull'enoteca scelta, e concludi l'acquisto lì.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="note wrap">
+    <p><strong>Trasparenza.</strong> OptiVino non vende vino: confronta i prezzi e ti indirizza
+    alle enoteche online. Alcuni link saranno link di affiliazione: se acquisti, l'enoteca
+    ci riconosce una piccola commissione, senza alcun costo aggiuntivo per te. È così che
+    il servizio resta gratuito.</p>
+    <p><strong>Bevi responsabilmente.</strong> Il vino è cultura e piacere: va goduto con
+    moderazione. Questo sito è rivolto esclusivamente a persone maggiorenni.</p>
+    <p class="contatto">Scrivici: <a href="mailto:optivino@proton.me">optivino@proton.me</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <small>© 2026 OptiVino — progetto in costruzione</small>
+    <span class="diciotto">18+ · bevi responsabilmente</span>
+  </div>
+</footer>
+
+</body>
+</html>
